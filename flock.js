@@ -2,7 +2,7 @@
 // Real murmurations look dense where the sheet is seen edge-on; this does the same:
 // each bird lives at a fixed spot (u, v) on a sheet that folds, twists and travels a slow loop.
 // Every motion term is periodic in one loop, so time t in [0, 1) loops perfectly.
-// Colour comes from heading: birds flying toward the "light" catch the accent, like starling plumage.
+// Colour comes from heading: birds flying toward the "light" catch the accent, like iridescent plumage within the active accent family.
 
 function mulberry32(a) {
   return function () {
@@ -34,7 +34,7 @@ export function createFlock(canvas, opts = {}) {
   function readColors() {
     const cs = getComputedStyle(document.documentElement), g = (k, d) => cs.getPropertyValue(k).trim() || d;
     return { mist: g('--mist', '#E6EBF3'), dim: g('--dim', '#93A0B6'), slate: g('--slate', '#4A5870'),
-             accent: g('--accent', '#5CEBB4'), accent2: g('--accent-2', '#D98BFF') };
+             accent: g('--accent', '#C9F25A'), accent2: g('--accent-2', '#7EE87A') };
   }
   function resize() {
     const r = canvas.getBoundingClientRect();

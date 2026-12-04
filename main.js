@@ -1,14 +1,14 @@
 import { createFlock } from './flock.js';
 
 const root = document.documentElement;
-// Preview other palettes with ?palette=ion or ?palette=infrared
+// Preview other palettes with ?palette=starling or ?palette=infrared
 const pal = new URLSearchParams(location.search).get('palette');
 if (pal && /^(starling|ion|infrared)$/.test(pal)) root.dataset.palette = pal;
 
 const canvas = document.getElementById('flock');
 const sky = canvas.parentElement;
 const btn = document.getElementById('motion');
-const loopEl = document.getElementById('hud-loop'), passEl = document.getElementById('hud-pass');
+const passEl = document.getElementById('hud-pass');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const narrow = matchMedia('(max-width: 640px)');
 
@@ -20,8 +20,8 @@ const flock = createFlock(canvas, {
   hud(frames, phase) {
     const now = performance.now();
     if (now - lastHud < 100) return; lastHud = now;
-    loopEl.textContent = phase.toFixed(3);
-    passEl.textContent = String(frames).padStart(6, '0');
+    const r = 1 + Math.min(3, Math.floor(((phase % 1) + 1) % 1 * 4));
+    passEl.textContent = String(r);
   }
 });
 

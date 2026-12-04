@@ -1,5 +1,7 @@
 /* Murmur Labs — Dusk Flock palette.
-   Shared dark base + one swappable accent set. Switch with <html data-palette="starling|ion|infrared">. */
+   Shared dark base + one swappable accent set.
+   Default: ion chartreuse. Alternates: ?palette=starling | ?palette=infrared
+   (or <html data-palette="starling|ion|infrared">). */
 :root {
   --night:   #07090D; /* background */
   --surface: #0E131A; /* cards, code, raised panels */
@@ -8,17 +10,17 @@
   --dim:     #93A0B6; /* secondary text */
   --mist:    #E6EBF3; /* primary text, marks */
 }
-:root, [data-palette="starling"] {
-  --accent:   #5CEBB4; /* sheen green: links, CTA, focus, the signal */
-  --accent-2: #D98BFF; /* sheen orchid: second iridescent tone, particles only */
+:root, [data-palette="ion"] {
+  --accent:   #C9F25A; /* ion chartreuse: links, CTA, focus, the signal */
+  --accent-2: #7EE87A; /* cooler leaf-lime: flock sheen, opposite heading */
   --accent-ink: #07090D; /* text on accent */
-  --accent-on-light: #0B7A57; /* accent for light surfaces */
+  --accent-on-light: #4D6B00; /* accent on light surfaces */
 }
-[data-palette="ion"] {
-  --accent:   #C9F25A; /* ion chartreuse */
-  --accent-2: #F2FFC2;
+[data-palette="starling"] {
+  --accent:   #5CEBB4; /* sheen green */
+  --accent-2: #D98BFF; /* sheen orchid, particles only */
   --accent-ink: #07090D;
-  --accent-on-light: #4D6B00;
+  --accent-on-light: #0B7A57;
 }
 [data-palette="infrared"] {
   --accent:   #FF5E4A; /* infrared coral */

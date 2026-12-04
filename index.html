@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="en" data-palette="starling">
+<html lang="en" data-palette="ion">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Murmur Labs: many passes, one quiet signal</title>
-<meta name="description" content="Murmur Labs builds a lightweight language model with a recurrent core and GDN-2 memory, for spatial reasoning, mathematics and geometry. Rust stack, kernel verified in Lean 4.">
+<title>Murmur Labs: a looped-core language model for spatial and mathematical reasoning</title>
+<meta name="description" content="A small language model in which the same core is applied several times per input, with compute spent on additional passes rather than additional weights. Target domains: spatial reasoning, mathematics and geometry.">
 <meta name="theme-color" content="#07090D">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://murmur.tech/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Murmur Labs">
-<meta property="og:title" content="Murmur Labs">
-<meta property="og:description" content="A small language model that reasons by looping, not by scaling weights.">
+<meta property="og:title" content="Murmur Labs: a looped-core language model for spatial and mathematical reasoning">
+<meta property="og:description" content="A small language model in which the same core is applied several times per input, with compute spent on additional passes rather than additional weights. Target domains: spatial reasoning, mathematics and geometry.">
 <meta property="og:url" content="https://murmur.tech/">
 <meta property="og:image" content="https://orkrs.github.io/murmur-site-preview/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -48,17 +48,17 @@
   <span class="reg bl" aria-hidden="true"></span><span class="reg br" aria-hidden="true"></span>
 
   <div class="hero-copy">
-    <p class="eyebrow mono">Recurrent core <span aria-hidden="true">·</span> GDN-2 memory</p>
-    <h1 id="hero-title">Many passes.<br>One quiet <em>signal.</em></h1>
-    <p class="lede">A small language model that reasons by looping, not by scaling weights. Built for spatial reasoning, mathematics and geometry.</p>
+    <p class="eyebrow mono">Looped core <span aria-hidden="true">·</span> Gated DeltaNet-2 hybrid <span aria-hidden="true">·</span> Rust + Lean&nbsp;4</p>
+    <h1 id="hero-title">Depth from iteration,<br>not from parameters.</h1>
+    <p class="lede">A small language model in which the same core is applied several times per input, with compute spent on additional passes rather than additional weights. Target domains: spatial reasoning, mathematics and geometry.</p>
     <div class="ctas">
       <a class="btn primary" href="https://github.com/murmurspace" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
       <a class="btn ghost" href="#build">What we build</a>
     </div>
   </div>
 
-  <div class="hud mono" aria-hidden="false">
-    <span class="readout" aria-hidden="true">LOOP <b id="hud-loop">0.000</b> <i>/</i> PASS <b id="hud-pass">000000</b></span>
+  <div class="hud mono">
+    <span class="readout" aria-hidden="true">PASS <b id="hud-pass">1</b><i>/</i>4</span>
     <button id="motion" class="motion" type="button" aria-pressed="false">Pause motion</button>
   </div>
 </section>
@@ -66,44 +66,54 @@
 <section class="sec reveal" id="build" aria-labelledby="build-title">
   <p class="idx mono">01 <i>/</i> Build</p>
   <div class="body">
-    <h2 id="build-title">A small model that thinks in loops.</h2>
-    <p>We are building a lightweight language model with a new architecture. One recurrent core runs again and again, and GDN-2 memory carries state from pass to pass. Compute goes into more passes, not more weights.</p>
+    <h2 id="build-title">A small model with a recurrent core.</h2>
+    <p>We are developing a lightweight language model with a hybrid architecture: Gated DeltaNet-2 layers with periodic full attention. A shared middle block is applied in a loop (up to four passes), and the hidden representation is refined from pass to pass. Our working hypothesis is that, at a fixed parameter budget, additional passes buy more reasoning than additional weights. We are testing this hypothesis with ablations.</p>
     <dl class="spec">
-      <div><dt class="mono">Core</dt><dd>A recurrent block, applied in a loop</dd></div>
-      <div><dt class="mono">Memory</dt><dd><span translate="no">GDN-2</span>, carried across passes</dd></div>
-      <div><dt class="mono">Focus</dt><dd>Spatial reasoning, mathematics, geometry</dd></div>
+      <div><dt class="mono">Block</dt><dd>Shared, applied <span translate="no">R</span> times</dd></div>
+      <div><dt class="mono">Across tokens</dt><dd>Gated DeltaNet-2: recurrent state</dd></div>
+      <div><dt class="mono">Across passes</dt><dd>Hidden state, refined</dd></div>
+      <div><dt class="mono">Target</dt><dd>Spatial reasoning, mathematics, geometry</dd></div>
     </dl>
   </div>
-  <figure class="loop-fig" aria-label="Diagram: input enters a recurrent core that loops n times with GDN-2 memory, then produces output.">
+  <figure class="loop-fig" aria-label="Diagram of a shared block applied R times. Gated DeltaNet-2 recurrent state flows across tokens; the hidden state is refined across passes.">
     <svg viewBox="0 0 360 300" role="img" aria-hidden="true">
       <g class="fig-line">
-        <path d="M20 150H96"/><path d="M264 150H340"/>
-        <rect x="96" y="110" width="168" height="80"/>
-        <path class="loop" d="M180 110V58a28 28 0 0 1 28-28h44a28 28 0 0 1 28 28v24"/>
-        <path d="M273 75l7 9 7-9"/>
-        <rect class="mem" x="122" y="226" width="116" height="40"/>
-        <path d="M180 190V226" stroke-dasharray="3 4"/>
+        <!-- token axis through the block -->
+        <path class="tokens" d="M20 168H96"/>
+        <path class="tokens" d="M264 168H340"/>
+        <circle class="tick" cx="48" cy="168" r="2.2"/>
+        <circle class="tick" cx="72" cy="168" r="2.2"/>
+        <circle class="tick" cx="288" cy="168" r="2.2"/>
+        <circle class="tick" cx="312" cy="168" r="2.2"/>
+        <!-- shared block -->
+        <rect x="96" y="118" width="168" height="80"/>
+        <!-- hidden-state loop across passes -->
+        <path class="loop" d="M180 118V66a28 28 0 0 1 28-28h44a28 28 0 0 1 28 28v32"/>
+        <path d="M273 91l7 9 7-9"/>
       </g>
-      <circle class="pulse" r="4"><animateMotion dur="2.4s" repeatCount="indefinite" path="M180 110V58a28 28 0 0 1 28-28h44a28 28 0 0 1 28 28v52"/></circle>
+      <circle class="pulse" r="4"><animateMotion dur="2.4s" repeatCount="indefinite" path="M180 118V66a28 28 0 0 1 28-28h44a28 28 0 0 1 28 28v52"/></circle>
       <g class="fig-text mono">
-        <text x="20" y="140">x</text><text x="330" y="140">y</text>
-        <text x="180" y="155" text-anchor="middle">core</text>
-        <text x="296" y="52">× n</text>
-        <text x="180" y="251" text-anchor="middle">GDN-2</text>
+        <text x="20" y="158">x</text>
+        <text x="330" y="158">y</text>
+        <text x="180" y="154" text-anchor="middle">Shared block</text>
+        <text x="180" y="172" text-anchor="middle">applied R times</text>
+        <text x="248" y="28" text-anchor="end">across passes</text>
+        <text x="280" y="44">× R</text>
+        <text x="180" y="214" text-anchor="middle">GDN-2 state, across tokens</text>
       </g>
     </svg>
-    <figcaption class="mono">Fig. 1: one block, many passes</figcaption>
+    <figcaption class="mono">Fig. 1: one block, R passes</figcaption>
   </figure>
 </section>
 
 <section class="sec reveal" id="principles" aria-labelledby="principles-title">
   <p class="idx mono">02 <i>/</i> Principles</p>
   <div class="body">
-    <h2 id="principles-title">Three rules we keep.</h2>
+    <h2 id="principles-title">Three principles.</h2>
     <ol class="rules">
-      <li><span class="n mono">2.1</span><h3>Loop, don’t scale.</h3><p>Depth comes from iteration, not parameter count. A small set of weights, applied again and again.</p></li>
-      <li><span class="n mono">2.2</span><h3>Written in Rust.</h3><p>The stack is Rust: predictable memory and performance, with one toolchain from kernel to runtime.</p></li>
-      <li><span class="n mono">2.3</span><h3>Proved, not hoped.</h3><p>The kernel is formally verified in <span translate="no">Lean 4</span>. Its behaviour is checked by proof, not only by tests.</p></li>
+      <li><span class="n mono">2.1</span><h3>Iterate, don’t scale.</h3><p>Depth comes from repeated application of a shared block, not from parameter count.</p></li>
+      <li><span class="n mono">2.2</span><h3>Rust end to end.</h3><p>Training, inference and GPU kernels (<span translate="no">CubeCL</span>) in one language and one toolchain, with predictable memory and performance.</p></li>
+      <li><span class="n mono">2.3</span><h3>Proofs for the core.</h3><p>Key identities of the GDN-2 kernel (chunked form equals recurrent form, a bounded state, loop causality) are proved in <span translate="no">Lean 4</span>, and the Rust implementation is checked against them numerically.</p></li>
     </ol>
   </div>
 </section>
@@ -119,8 +129,8 @@
 
 <footer class="site-foot">
   <span class="brand small" translate="no"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="22.40" cy="4.29" r="0.45" /><circle cx="28.80" cy="4.29" r="0.82" /><circle cx="35.20" cy="4.29" r="0.88" /><circle cx="41.60" cy="4.29" r="0.55" /><circle cx="19.20" cy="9.83" r="1.30" /><circle cx="25.60" cy="9.83" r="2.15" /><circle cx="32.00" cy="9.83" r="2.54" /><circle cx="38.40" cy="9.83" r="2.52" class="h"/><circle cx="44.80" cy="9.83" r="1.75" class="h"/><circle cx="51.20" cy="9.83" r="0.56" /><circle cx="9.60" cy="15.37" r="0.56" /><circle cx="16.00" cy="15.37" r="1.70" /><circle cx="22.40" cy="15.37" r="1.98" /><circle cx="28.80" cy="15.37" r="1.66" /><circle cx="35.20" cy="15.37" r="1.86" class="h"/><circle cx="41.60" cy="15.37" r="2.67" class="h"/><circle cx="48.00" cy="15.37" r="2.62" class="h"/><circle cx="54.40" cy="15.37" r="0.93" /><circle cx="6.40" cy="20.91" r="0.49" /><circle cx="12.80" cy="20.91" r="1.56" /><circle cx="19.20" cy="20.91" r="1.21" /><circle cx="38.40" cy="20.91" r="0.59" /><circle cx="44.80" cy="20.91" r="1.95" class="h"/><circle cx="51.20" cy="20.91" r="2.74" class="h"/><circle cx="57.60" cy="20.91" r="0.90" /><circle cx="9.60" cy="26.46" r="1.24" /><circle cx="16.00" cy="26.46" r="0.98" /><circle cx="48.00" cy="26.46" r="1.84" /><circle cx="54.40" cy="26.46" r="2.41" /><circle cx="60.80" cy="26.46" r="0.51" /><circle cx="6.40" cy="32.00" r="0.74" /><circle cx="12.80" cy="32.00" r="1.13" /><circle cx="44.80" cy="32.00" r="0.50" /><circle cx="51.20" cy="32.00" r="2.29" /><circle cx="57.60" cy="32.00" r="1.50" /><circle cx="9.60" cy="37.54" r="1.00" /><circle cx="16.00" cy="37.54" r="0.73" /><circle cx="48.00" cy="37.54" r="1.46" /><circle cx="54.40" cy="37.54" r="2.03" /><circle cx="12.80" cy="43.09" r="1.00" /><circle cx="19.20" cy="43.09" r="0.69" /><circle cx="44.80" cy="43.09" r="1.19" /><circle cx="51.20" cy="43.09" r="1.90" /><circle cx="57.60" cy="43.09" r="0.67" /><circle cx="16.00" cy="48.63" r="0.92" /><circle cx="22.40" cy="48.63" r="0.94" /><circle cx="28.80" cy="48.63" r="0.72" /><circle cx="35.20" cy="48.63" r="0.83" /><circle cx="41.60" cy="48.63" r="1.35" /><circle cx="48.00" cy="48.63" r="1.51" /><circle cx="54.40" cy="48.63" r="0.60" /><circle cx="19.20" cy="54.17" r="0.62" /><circle cx="25.60" cy="54.17" r="0.94" /><circle cx="32.00" cy="54.17" r="1.09" /><circle cx="38.40" cy="54.17" r="1.16" /><circle cx="44.80" cy="54.17" r="0.88" /></svg>Murmur Labs</span>
-  <span class="mono">Rust <i>·</i> Lean 4 <i>·</i> <span translate="no">murmur.tech</span></span>
-  <span class="mono">© 2026</span>
+  <a class="mono" href="https://github.com/murmurspace" rel="noopener">Follow the work <i>·</i> <span translate="no">github.com/murmurspace</span></a>
+  <span class="mono"><span translate="no">murmur.tech</span> <i>·</i> © 2026</span>
 </footer>
 </body>
 </html>

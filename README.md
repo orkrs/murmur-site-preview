@@ -1,7 +1,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="github-kit/readme-banner-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="github-kit/readme-banner-light.png">
-  <img alt="Murmur Labs: many passes, one quiet signal" src="github-kit/readme-banner-dark.png" width="100%">
+  <img alt="Murmur Labs: depth from iteration, not from parameters." src="github-kit/readme-banner-dark.png" width="100%">
 </picture>
 
 <p align="center">
@@ -12,6 +12,8 @@
 # Murmur Labs: site preview
 
 A design preview of the Murmur Labs one-page site (murmur.tech) and its GitHub kit.
+Murmur Labs is developing a looped-core language model for spatial and mathematical reasoning.
+
 Plain static HTML, CSS and JS with no build step. The murmuration in the hero is drawn live on a canvas (`flock.js`).
 It pauses off-screen, in background tabs, and when the visitor prefers reduced motion.
 
@@ -21,7 +23,7 @@ It pauses off-screen, in background tabs, and when the visitor prefers reduced m
 
 ## Palette
 
-The default accent is **Starling sheen**. To preview the alternatives, add `?palette=ion` or `?palette=infrared` to the URL.
+The default accent is **Ion chartreuse**. To preview the alternatives, add `?palette=starling` or `?palette=infrared` to the URL.
 To change the default, edit `palette.css` and the `data-palette` attribute on `<html>`.
 
 | Token | Hex | Role |
@@ -32,9 +34,9 @@ To change the default, edit `palette.css` and the `data-palette` attribute on `<
 | `--slate` | `#4A5870` | Distant flock, inactive marks (decorative) |
 | `--dim` | `#93A0B6` | Secondary text |
 | `--mist` | `#E6EBF3` | Primary text, marks |
-| `--accent` | `#5CEBB4` | Sheen green: links, CTA, focus, signal |
-| `--accent-2` | `#D98BFF` | Sheen orchid: flock particles only |
-| `--accent-on-light` | `#0B7A57` | Accent on light backgrounds |
+| `--accent` | `#C9F25A` | Ion chartreuse: links, CTA, focus, signal |
+| `--accent-2` | `#7EE87A` | Cooler leaf-lime: flock sheen only |
+| `--accent-on-light` | `#4D6B00` | Accent on light backgrounds |
 
 ## Kit (`/github-kit`)
 
