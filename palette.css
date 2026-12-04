@@ -1,0 +1,28 @@
+/* Murmur Labs — Dusk Flock palette.
+   Shared dark base + one swappable accent set. Switch with <html data-palette="starling|ion|infrared">. */
+:root {
+  --night:   #07090D; /* background */
+  --surface: #0E131A; /* cards, code, raised panels */
+  --line:    #1E2632; /* hairlines, grid (decorative) */
+  --slate:   #4A5870; /* distant flock, inactive marks (decorative) */
+  --dim:     #93A0B6; /* secondary text */
+  --mist:    #E6EBF3; /* primary text, marks */
+}
+:root, [data-palette="starling"] {
+  --accent:   #5CEBB4; /* sheen green: links, CTA, focus, the signal */
+  --accent-2: #D98BFF; /* sheen orchid: second iridescent tone, particles only */
+  --accent-ink: #07090D; /* text on accent */
+  --accent-on-light: #0B7A57; /* accent for light surfaces */
+}
+[data-palette="ion"] {
+  --accent:   #C9F25A; /* ion chartreuse */
+  --accent-2: #F2FFC2;
+  --accent-ink: #07090D;
+  --accent-on-light: #4D6B00;
+}
+[data-palette="infrared"] {
+  --accent:   #FF5E4A; /* infrared coral */
+  --accent-2: #FFB2A6;
+  --accent-ink: #07090D;
+  --accent-on-light: #C0321F;
+}

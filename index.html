@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" data-palette="starling">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Murmur Labs: many passes, one quiet signal</title>
+<meta name="description" content="Murmur Labs builds a lightweight language model with a recurrent core and GDN-2 memory, for spatial reasoning, mathematics and geometry. Rust stack, kernel verified in Lean 4.">
+<meta name="theme-color" content="#07090D">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://murmur.tech/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Murmur Labs">
+<meta property="og:title" content="Murmur Labs">
+<meta property="og:description" content="A small language model that reasons by looping, not by scaling weights.">
+<meta property="og:url" content="https://murmur.tech/">
+<meta property="og:image" content="https://orkrs.github.io/murmur-site-preview/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="fonts/geologica.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <a class="brand" href="#top" aria-label="Murmur Labs, home" translate="no">
+    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="22.40" cy="4.29" r="0.45" /><circle cx="28.80" cy="4.29" r="0.82" /><circle cx="35.20" cy="4.29" r="0.88" /><circle cx="41.60" cy="4.29" r="0.55" /><circle cx="19.20" cy="9.83" r="1.30" /><circle cx="25.60" cy="9.83" r="2.15" /><circle cx="32.00" cy="9.83" r="2.54" /><circle cx="38.40" cy="9.83" r="2.52" class="h"/><circle cx="44.80" cy="9.83" r="1.75" class="h"/><circle cx="51.20" cy="9.83" r="0.56" /><circle cx="9.60" cy="15.37" r="0.56" /><circle cx="16.00" cy="15.37" r="1.70" /><circle cx="22.40" cy="15.37" r="1.98" /><circle cx="28.80" cy="15.37" r="1.66" /><circle cx="35.20" cy="15.37" r="1.86" class="h"/><circle cx="41.60" cy="15.37" r="2.67" class="h"/><circle cx="48.00" cy="15.37" r="2.62" class="h"/><circle cx="54.40" cy="15.37" r="0.93" /><circle cx="6.40" cy="20.91" r="0.49" /><circle cx="12.80" cy="20.91" r="1.56" /><circle cx="19.20" cy="20.91" r="1.21" /><circle cx="38.40" cy="20.91" r="0.59" /><circle cx="44.80" cy="20.91" r="1.95" class="h"/><circle cx="51.20" cy="20.91" r="2.74" class="h"/><circle cx="57.60" cy="20.91" r="0.90" /><circle cx="9.60" cy="26.46" r="1.24" /><circle cx="16.00" cy="26.46" r="0.98" /><circle cx="48.00" cy="26.46" r="1.84" /><circle cx="54.40" cy="26.46" r="2.41" /><circle cx="60.80" cy="26.46" r="0.51" /><circle cx="6.40" cy="32.00" r="0.74" /><circle cx="12.80" cy="32.00" r="1.13" /><circle cx="44.80" cy="32.00" r="0.50" /><circle cx="51.20" cy="32.00" r="2.29" /><circle cx="57.60" cy="32.00" r="1.50" /><circle cx="9.60" cy="37.54" r="1.00" /><circle cx="16.00" cy="37.54" r="0.73" /><circle cx="48.00" cy="37.54" r="1.46" /><circle cx="54.40" cy="37.54" r="2.03" /><circle cx="12.80" cy="43.09" r="1.00" /><circle cx="19.20" cy="43.09" r="0.69" /><circle cx="44.80" cy="43.09" r="1.19" /><circle cx="51.20" cy="43.09" r="1.90" /><circle cx="57.60" cy="43.09" r="0.67" /><circle cx="16.00" cy="48.63" r="0.92" /><circle cx="22.40" cy="48.63" r="0.94" /><circle cx="28.80" cy="48.63" r="0.72" /><circle cx="35.20" cy="48.63" r="0.83" /><circle cx="41.60" cy="48.63" r="1.35" /><circle cx="48.00" cy="48.63" r="1.51" /><circle cx="54.40" cy="48.63" r="0.60" /><circle cx="19.20" cy="54.17" r="0.62" /><circle cx="25.60" cy="54.17" r="0.94" /><circle cx="32.00" cy="54.17" r="1.09" /><circle cx="38.40" cy="54.17" r="1.16" /><circle cx="44.80" cy="54.17" r="0.88" /></svg>
+    <span class="word">murmur<span class="labs">labs</span></span>
+  </a>
+  <nav aria-label="Primary">
+    <a href="#build">Build</a>
+    <a href="#principles">Principles</a>
+    <a class="gh" href="https://github.com/murmurspace" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="sky" aria-hidden="true"><canvas id="flock"></canvas></div>
+  <div class="grid-lines" aria-hidden="true"></div>
+  <span class="reg tl" aria-hidden="true"></span><span class="reg tr" aria-hidden="true"></span>
+  <span class="reg bl" aria-hidden="true"></span><span class="reg br" aria-hidden="true"></span>
+
+  <div class="hero-copy">
+    <p class="eyebrow mono">Recurrent core <span aria-hidden="true">·</span> GDN-2 memory</p>
+    <h1 id="hero-title">Many passes.<br>One quiet <em>signal.</em></h1>
+    <p class="lede">A small language model that reasons by looping, not by scaling weights. Built for spatial reasoning, mathematics and geometry.</p>
+    <div class="ctas">
+      <a class="btn primary" href="https://github.com/murmurspace" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <a class="btn ghost" href="#build">What we build</a>
+    </div>
+  </div>
+
+  <div class="hud mono" aria-hidden="false">
+    <span class="readout" aria-hidden="true">LOOP <b id="hud-loop">0.000</b> <i>/</i> PASS <b id="hud-pass">000000</b></span>
+    <button id="motion" class="motion" type="button" aria-pressed="false">Pause motion</button>
+  </div>
+</section>
+
+<section class="sec reveal" id="build" aria-labelledby="build-title">
+  <p class="idx mono">01 <i>/</i> Build</p>
+  <div class="body">
+    <h2 id="build-title">A small model that thinks in loops.</h2>
+    <p>We are building a lightweight language model with a new architecture. One recurrent core runs again and again, and GDN-2 memory carries state from pass to pass. Compute goes into more passes, not more weights.</p>
+    <dl class="spec">
+      <div><dt class="mono">Core</dt><dd>A recurrent block, applied in a loop</dd></div>
+      <div><dt class="mono">Memory</dt><dd><span translate="no">GDN-2</span>, carried across passes</dd></div>
+      <div><dt class="mono">Focus</dt><dd>Spatial reasoning, mathematics, geometry</dd></div>
+    </dl>
+  </div>
+  <figure class="loop-fig" aria-label="Diagram: input enters a recurrent core that loops n times with GDN-2 memory, then produces output.">
+    <svg viewBox="0 0 360 300" role="img" aria-hidden="true">
+      <g class="fig-line">
+        <path d="M20 150H96"/><path d="M264 150H340"/>
+        <rect x="96" y="110" width="168" height="80"/>
+        <path class="loop" d="M180 110V58a28 28 0 0 1 28-28h44a28 28 0 0 1 28 28v24"/>
+        <path d="M273 75l7 9 7-9"/>
+        <rect class="mem" x="122" y="226" width="116" height="40"/>
+        <path d="M180 190V226" stroke-dasharray="3 4"/>
+      </g>
+      <circle class="pulse" r="4"><animateMotion dur="2.4s" repeatCount="indefinite" path="M180 110V58a28 28 0 0 1 28-28h44a28 28 0 0 1 28 28v52"/></circle>
+      <g class="fig-text mono">
+        <text x="20" y="140">x</text><text x="330" y="140">y</text>
+        <text x="180" y="155" text-anchor="middle">core</text>
+        <text x="296" y="52">× n</text>
+        <text x="180" y="251" text-anchor="middle">GDN-2</text>
+      </g>
+    </svg>
+    <figcaption class="mono">Fig. 1: one block, many passes</figcaption>
+  </figure>
+</section>
+
+<section class="sec reveal" id="principles" aria-labelledby="principles-title">
+  <p class="idx mono">02 <i>/</i> Principles</p>
+  <div class="body">
+    <h2 id="principles-title">Three rules we keep.</h2>
+    <ol class="rules">
+      <li><span class="n mono">2.1</span><h3>Loop, don’t scale.</h3><p>Depth comes from iteration, not parameter count. A small set of weights, applied again and again.</p></li>
+      <li><span class="n mono">2.2</span><h3>Written in Rust.</h3><p>The stack is Rust: predictable memory and performance, with one toolchain from kernel to runtime.</p></li>
+      <li><span class="n mono">2.3</span><h3>Proved, not hoped.</h3><p>The kernel is formally verified in <span translate="no">Lean 4</span>. Its behaviour is checked by proof, not only by tests.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec reveal follow" id="follow" aria-labelledby="follow-title">
+  <p class="idx mono">03 <i>/</i> Follow</p>
+  <div class="body">
+    <h2 id="follow-title">Follow the work.</h2>
+    <a class="big-link" href="https://github.com/murmurspace" rel="noopener" translate="no">github.com/murmurspace <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <span class="brand small" translate="no"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="22.40" cy="4.29" r="0.45" /><circle cx="28.80" cy="4.29" r="0.82" /><circle cx="35.20" cy="4.29" r="0.88" /><circle cx="41.60" cy="4.29" r="0.55" /><circle cx="19.20" cy="9.83" r="1.30" /><circle cx="25.60" cy="9.83" r="2.15" /><circle cx="32.00" cy="9.83" r="2.54" /><circle cx="38.40" cy="9.83" r="2.52" class="h"/><circle cx="44.80" cy="9.83" r="1.75" class="h"/><circle cx="51.20" cy="9.83" r="0.56" /><circle cx="9.60" cy="15.37" r="0.56" /><circle cx="16.00" cy="15.37" r="1.70" /><circle cx="22.40" cy="15.37" r="1.98" /><circle cx="28.80" cy="15.37" r="1.66" /><circle cx="35.20" cy="15.37" r="1.86" class="h"/><circle cx="41.60" cy="15.37" r="2.67" class="h"/><circle cx="48.00" cy="15.37" r="2.62" class="h"/><circle cx="54.40" cy="15.37" r="0.93" /><circle cx="6.40" cy="20.91" r="0.49" /><circle cx="12.80" cy="20.91" r="1.56" /><circle cx="19.20" cy="20.91" r="1.21" /><circle cx="38.40" cy="20.91" r="0.59" /><circle cx="44.80" cy="20.91" r="1.95" class="h"/><circle cx="51.20" cy="20.91" r="2.74" class="h"/><circle cx="57.60" cy="20.91" r="0.90" /><circle cx="9.60" cy="26.46" r="1.24" /><circle cx="16.00" cy="26.46" r="0.98" /><circle cx="48.00" cy="26.46" r="1.84" /><circle cx="54.40" cy="26.46" r="2.41" /><circle cx="60.80" cy="26.46" r="0.51" /><circle cx="6.40" cy="32.00" r="0.74" /><circle cx="12.80" cy="32.00" r="1.13" /><circle cx="44.80" cy="32.00" r="0.50" /><circle cx="51.20" cy="32.00" r="2.29" /><circle cx="57.60" cy="32.00" r="1.50" /><circle cx="9.60" cy="37.54" r="1.00" /><circle cx="16.00" cy="37.54" r="0.73" /><circle cx="48.00" cy="37.54" r="1.46" /><circle cx="54.40" cy="37.54" r="2.03" /><circle cx="12.80" cy="43.09" r="1.00" /><circle cx="19.20" cy="43.09" r="0.69" /><circle cx="44.80" cy="43.09" r="1.19" /><circle cx="51.20" cy="43.09" r="1.90" /><circle cx="57.60" cy="43.09" r="0.67" /><circle cx="16.00" cy="48.63" r="0.92" /><circle cx="22.40" cy="48.63" r="0.94" /><circle cx="28.80" cy="48.63" r="0.72" /><circle cx="35.20" cy="48.63" r="0.83" /><circle cx="41.60" cy="48.63" r="1.35" /><circle cx="48.00" cy="48.63" r="1.51" /><circle cx="54.40" cy="48.63" r="0.60" /><circle cx="19.20" cy="54.17" r="0.62" /><circle cx="25.60" cy="54.17" r="0.94" /><circle cx="32.00" cy="54.17" r="1.09" /><circle cx="38.40" cy="54.17" r="1.16" /><circle cx="44.80" cy="54.17" r="0.88" /></svg>Murmur Labs</span>
+  <span class="mono">Rust <i>·</i> Lean 4 <i>·</i> <span translate="no">murmur.tech</span></span>
+  <span class="mono">© 2026</span>
+</footer>
+</body>
+</html>
